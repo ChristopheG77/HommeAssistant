@@ -1,4 +1,206 @@
 blueprint:
+  name: Zigbee2MQTT - Tuya 4-Button Scene Switch (device trigger)
+  description: >
+    Automate your Tuya 4-Button Scene Switch (TS0044) via Zigbee2MQTT,
+    using the recommended MQTT device triggers (compatible Zigbee2MQTT 2.x).
+  domain: automation
+  input:
+    switch:
+      name: Tuya 4-Button Scene Switch
+      description: >
+        L'appareil Tuya 4-Button Scene Switch (via MQTT/Zigbee2MQTT).
+        Astuce : appuyez une fois sur chaque bouton avant de créer
+        l'automatisation, afin que tous les triggers soient connus de HA.
+      selector:
+        device:
+          integration: mqtt
+    button_one_short_press:
+      name: Single Press - Button 1
+      description: Action to run on button 1 (lower-left) single press
+      default: []
+      selector:
+        action: {}
+    button_one_double_press:
+      name: Double Press - Button 1
+      description: Action to run on button 1 (lower-left) double press
+      default: []
+      selector:
+        action: {}
+    button_one_long_press:
+      name: Long Press - Button 1
+      description: Action to run on button 1 (lower-left) long press
+      default: []
+      selector:
+        action: {}
+    button_two_short_press:
+      name: Single Press - Button 2
+      description: Action to run on button 2 (lower-right) single press
+      default: []
+      selector:
+        action: {}
+    button_two_double_press:
+      name: Double Press - Button 2
+      description: Action to run on button 2 (lower-right) double press
+      default: []
+      selector:
+        action: {}
+    button_two_long_press:
+      name: Long Press - Button 2
+      description: Action to run on button 2 (lower-right) long press
+      default: []
+      selector:
+        action: {}
+    button_three_short_press:
+      name: Single Press - Button 3
+      description: Action to run on button 3 (upper-right) single press
+      default: []
+      selector:
+        action: {}
+    button_three_double_press:
+      name: Double Press - Button 3
+      description: Action to run on button 3 (upper-right) double press
+      default: []
+      selector:
+        action: {}
+    button_three_long_press:
+      name: Long Press - Button 3
+      description: Action to run on button 3 (upper-right) long press
+      default: []
+      selector:
+        action: {}
+    button_four_short_press:
+      name: Single Press - Button 4
+      description: Action to run on button 4 (upper-left) single press
+      default: []
+      selector:
+        action: {}
+    button_four_double_press:
+      name: Double Press - Button 4
+      description: Action to run on button 4 (upper-left) double press
+      default: []
+      selector:
+        action: {}
+    button_four_long_press:
+      name: Long Press - Button 4
+      description: Action to run on button 4 (upper-left) long press
+      default: []
+      selector:
+        action: {}
+  source_url: https://github.com/ChristopheG77/HommeAssistant/blob/main/tuya_4button_scene_switch_z2m.yaml
+mode: restart
+max_exceeded: silent
+trigger:
+- platform: device
+  domain: mqtt
+  device_id: !input "switch"
+  type: action
+  subtype: 1_single
+  id: 1_single
+- platform: device
+  domain: mqtt
+  device_id: !input "switch"
+  type: action
+  subtype: 1_double
+  id: 1_double
+- platform: device
+  domain: mqtt
+  device_id: !input "switch"
+  type: action
+  subtype: 1_hold
+  id: 1_hold
+- platform: device
+  domain: mqtt
+  device_id: !input "switch"
+  type: action
+  subtype: 2_single
+  id: 2_single
+- platform: device
+  domain: mqtt
+  device_id: !input "switch"
+  type: action
+  subtype: 2_double
+  id: 2_double
+- platform: device
+  domain: mqtt
+  device_id: !input "switch"
+  type: action
+  subtype: 2_hold
+  id: 2_hold
+- platform: device
+  domain: mqtt
+  device_id: !input "switch"
+  type: action
+  subtype: 3_single
+  id: 3_single
+- platform: device
+  domain: mqtt
+  device_id: !input "switch"
+  type: action
+  subtype: 3_double
+  id: 3_double
+- platform: device
+  domain: mqtt
+  device_id: !input "switch"
+  type: action
+  subtype: 3_hold
+  id: 3_hold
+- platform: device
+  domain: mqtt
+  device_id: !input "switch"
+  type: action
+  subtype: 4_single
+  id: 4_single
+- platform: device
+  domain: mqtt
+  device_id: !input "switch"
+  type: action
+  subtype: 4_double
+  id: 4_double
+- platform: device
+  domain: mqtt
+  device_id: !input "switch"
+  type: action
+  subtype: 4_hold
+  id: 4_hold
+action:
+- choose:
+  - conditions:
+    - "{{ trigger.id == '1_single' }}"
+    sequence: !input "button_one_short_press"
+  - conditions:
+    - "{{ trigger.id == '1_double' }}"
+    sequence: !input "button_one_double_press"
+  - conditions:
+    - "{{ trigger.id == '1_hold' }}"
+    sequence: !input "button_one_long_press"
+  - conditions:
+    - "{{ trigger.id == '2_single' }}"
+    sequence: !input "button_two_short_press"
+  - conditions:
+    - "{{ trigger.id == '2_double' }}"
+    sequence: !input "button_two_double_press"
+  - conditions:
+    - "{{ trigger.id == '2_hold' }}"
+    sequence: !input "button_two_long_press"
+  - conditions:
+    - "{{ trigger.id == '3_single' }}"
+    sequence: !input "button_three_short_press"
+  - conditions:
+    - "{{ trigger.id == '3_double' }}"
+    sequence: !input "button_three_double_press"
+  - conditions:
+    - "{{ trigger.id == '3_hold' }}"
+    sequence: !input "button_three_long_press"
+  - conditions:
+    - "{{ trigger.id == '4_single' }}"
+    sequence: !input "button_four_short_press"
+  - conditions:
+    - "{{ trigger.id == '4_double' }}"
+    sequence: !input "button_four_double_press"
+  - conditions:
+    - "{{ trigger.id == '4_hold' }}"
+    sequence: !input "button_four_long_press"
+blueprint:
   name: Zigbee2MQTT - Tuya 4-Button Scene Switch
   description: Automate your Tuya 4-Button Scene Switch via Zigbee2MQTT.
   domain: automation
