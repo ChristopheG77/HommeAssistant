@@ -102,13 +102,13 @@ trigger:
     sequence:
     - choose:
       - conditions: '{{ button == 1 }}'
-        sequence: !input 'button_one_single_press'
+        sequence: !input 'button_one_short_press'
       - conditions: '{{ button == 2 }}'
-        sequence: !input 'button_two_single_press'
+        sequence: !input 'button_two_short_press'
       - conditions: '{{ button == 3 }}'
-        sequence: !input 'button_three_single_press'
+        sequence: !input 'button_three_short_press'
       - conditions: '{{ button == 4 }}'
-        sequence: !input 'button_four_single_press'
+        sequence: !input 'button_four_short_press'
   - conditions: "{{ press_type == 'double' }}"
     sequence:
     - choose:
