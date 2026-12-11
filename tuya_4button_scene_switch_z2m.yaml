@@ -109,10 +109,6 @@ trigger:
         sequence: !input 'button_three_single_press'
       - conditions: '{{ button == 4 }}'
         sequence: !input 'button_four_single_press'
-      - conditions: '{{ button == 5 }}'
-        sequence: !input 'button_five_single_press'
-      - conditions: '{{ button == 6 }}'
-        sequence: !input 'button_six_single_press'
   - conditions: "{{ press_type == 'double' }}"
     sequence:
     - choose:
@@ -124,11 +120,7 @@ trigger:
         sequence: !input 'button_three_double_press'
       - conditions: '{{ button == 4 }}'
         sequence: !input 'button_four_double_press'
-      - conditions: '{{ button == 5 }}'
-        sequence: !input 'button_five_double_press'
-      - conditions: '{{ button == 6 }}'
-        sequence: !input 'button_six_double_press'
-- conditions: "{{ press_type == 'double' }}"
+- conditions: "{{ press_type == 'long' }}"
     sequence:
     - choose:
       - conditions: '{{ button == 1 }}'
@@ -139,7 +131,3 @@ trigger:
         sequence: !input 'button_three_long_press'
       - conditions: '{{ button == 4 }}'
         sequence: !input 'button_four_long_press'
-      - conditions: '{{ button == 5 }}'
-        sequence: !input 'button_five_long_press'
-      - conditions: '{{ button == 6 }}'
-        sequence: !input 'button_six_long_press'
