@@ -120,7 +120,7 @@ trigger:
         sequence: !input 'button_three_double_press'
       - conditions: '{{ button == 4 }}'
         sequence: !input 'button_four_double_press'
-- conditions: "{{ press_type == 'long' }}"
+  - conditions: "{{ press_type == 'long' }}"
     sequence:
     - choose:
       - conditions: '{{ button == 1 }}'
